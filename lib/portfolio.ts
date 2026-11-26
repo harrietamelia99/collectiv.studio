@@ -27,9 +27,62 @@ export type PortfolioProject = {
   /** Supporting copy under the coming-soon notice. */
   comingSoonNote?: string;
   quote?: { text: string; attribution: string };
+  /** Optional showreel shown above the gallery (landscape MP4 in /public/videos). */
+  video?: { src: string; poster: string; caption?: string };
+  /** When true, the gallery shows every image instead of the first two. */
+  showFullGallery?: boolean;
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    slug: "nattacos",
+    title: "Nattacos",
+    type: "Branding & Website",
+    image: "/images/portfolio-nattacos-website-desktop.jpg",
+    tagline:
+      "A hand-drawn lime character, a bold Mexican street food identity, and a website, email, social and print kit for a new birria taco trailer.",
+    year: "2026",
+    overview:
+      "Nattacos is a new Mexican street food trailer run by Nat Openshaw, serving slow-cooked beef and oyster mushroom birria tacos at markets, events and private parties. Collectiv. created the brand from the character up, then designed and built the website, enquiry emails, social media kit and print for launch.",
+    challenge:
+      "Street food is crowded and fast-moving, and customers decide in seconds. Nattacos needed a brand with real personality that could stand out across a busy market and work everywhere, from a profile picture to a two-metre banner on the trailer. Nat also needed an easy way for people to book the trailer for their own events from day one.",
+    approach:
+      "We built the identity around a hand-drawn lime character, supported by a warm palette of lime green, salsa red, sky, tortilla and mole, bold Progreso headlines with Jimmy Script accents, and a Mexican tile pattern. The website is mobile-first, with the menu, upcoming events, socials and an enquiry form. Every enquiry goes straight to Nat and the customer gets a branded thank-you email automatically. We finished with a social kit of profile icons, highlight covers, Facebook covers and launch posts, plus a trailer banner and reusable menu board.",
+    outcome:
+      "Nattacos launched with a complete, recognisable brand across every touchpoint, from the trailer to the Instagram grid. Customers can find the next event, see the menu and book the trailer in a few clicks, and every enquiry gets an on-brand reply straight away.",
+    services: [
+      "Logo & brand identity",
+      "Character illustration",
+      "Website design & build",
+      "Branded enquiry emails",
+      "Social media kit",
+      "Print design",
+    ],
+    video: {
+      src: "/videos/nattacos-showreel.mp4",
+      poster: "/images/portfolio-nattacos-showreel-poster.jpg",
+      caption: "Brand & website showreel",
+    },
+    showFullGallery: true,
+    galleryCaptions: [
+      "Site - desktop homepage",
+      "Site - mobile",
+      "Lime character colourways",
+      "Colour & typography",
+      "Social media kit",
+      "Trailer banner & menu board",
+    ],
+    galleryImages: [
+      "/images/portfolio-nattacos-website-desktop.jpg",
+      "/images/portfolio-nattacos-website-mobile.jpg",
+      "/images/portfolio-nattacos-character.jpg",
+      "/images/portfolio-nattacos-palette-type.jpg",
+      "/images/portfolio-nattacos-social.jpg",
+      "/images/portfolio-nattacos-print.jpg",
+    ],
+    liveSiteUrl: "https://nattacos.com/",
+    liveSiteButtonLabel: "View here",
+  },
   {
     slug: "house-of-tula",
     title: "House of Tula",
