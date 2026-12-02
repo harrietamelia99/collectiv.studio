@@ -11,28 +11,12 @@ import { turnstileRequiredOnClient } from "@/lib/turnstile-public";
 
 /** New key per campaign so visitors who closed the last popup still see this one. */
 const STORAGE_KEY = "cc-launch-signup-dismissed-jan-2027";
-/** Recent work shown in the popup, crossfading. `position` keeps the best part of each image in frame. */
-const MODAL_SLIDES = [
-  {
-    src: "/images/portfolio-house-of-tula-gallery-desktop.jpg",
-    label: "House of Tula",
-    alt: "House of Tula website designed by Collectiv. Studio, shown on a laptop",
-    position: "object-[38%_center]",
-  },
-  {
-    src: "/images/portfolio-nattacos-website-desktop.jpg",
-    label: "Nattacos",
-    alt: "Nattacos brand and website designed by Collectiv. Studio",
-    position: "object-[30%_center]",
-  },
-  {
-    src: "/images/portfolio-nattacos-social.jpg",
-    label: "Nattacos socials",
-    alt: "Nattacos social media graphics designed by Collectiv. Studio",
-    position: "object-[45%_center]",
-  },
-] as const;
-const SLIDE_MS = 4200;
+/** Featured recent work. Shown at its natural 1012x744 ratio so it is never cropped. */
+const MODAL_IMAGE = {
+  src: "/images/popup-studio-333.jpg",
+  alt: "Studio 333 reformer pilates website designed by Collectiv. Studio, shown on a laptop",
+  caption: "Recent work: Studio 333",
+};
 /** Popup stops showing automatically after this date (end of the January 2027 booking campaign). */
 const CAMPAIGN_ENDS_AT = new Date("2027-01-31T23:59:59Z");
 
@@ -48,7 +32,6 @@ export function LaunchSignupModal() {
   const [error, setError] = useState("");
   const [thanks, setThanks] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
-  const [slide, setSlide] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
   const formStartedAt = useFormStartedAt();
   const turnstileRequired = turnstileRequiredOnClient();
@@ -92,12 +75,6 @@ export function LaunchSignupModal() {
       /* ignore */
     }
   }, []);
-
-  useEffect(() => {
-    if (!open || reduceMotion) return;
-    const t = window.setInterval(() => setSlide((i) => (i + 1) % MODAL_SLIDES.length), SLIDE_MS);
-    return () => window.clearInterval(t);
-  }, [open, reduceMotion]);
 
   useEffect(() => {
     if (!open) return;
@@ -192,7 +169,7 @@ export function LaunchSignupModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 flex max-h-[96dvh] w-full max-w-[920px] flex-col overflow-hidden rounded-none border border-burgundy/12 bg-cream shadow-[0_24px_80px_rgba(37,13,24,0.35)] md:min-h-[min(72dvh,680px)] md:flex-row"
+        className="relative z-10 flex max-h-[96dvh] w-full max-w-[980px] flex-col overflow-y-auto md:overflow-hidden rounded-none border border-burgundy/12 bg-cream shadow-[0_24px_80px_rgba(37,13,24,0.35)] md:flex-row"
       >
         <button
           type="button"
@@ -210,40 +187,20 @@ export function LaunchSignupModal() {
           </svg>
         </button>
 
-        <div className="relative aspect-[16/10] w-full max-h-[min(50vw,260px)] shrink-0 overflow-hidden bg-burgundy sm:aspect-[2/1] sm:max-h-[300px] md:aspect-auto md:h-auto md:max-h-none md:min-h-[min(62vh,560px)] md:w-[46%]">
-          {MODAL_SLIDES.map((s, i) => (
+        <div className="flex w-full shrink-0 flex-col justify-center bg-[#e9e3dd] p-3 pt-3 sm:p-6 md:w-[50%] md:p-9 lg:p-10">
+          <div className="relative aspect-[1012/744] w-full overflow-hidden shadow-[0_18px_50px_rgba(37,13,24,0.16)]">
             <Image
-              key={s.src}
-              src={s.src}
-              alt={i === slide ? s.alt : ""}
-              aria-hidden={i !== slide}
+              src={MODAL_IMAGE.src}
+              alt={MODAL_IMAGE.alt}
               fill
-              className={`object-cover ${s.position} transition-[opacity,transform] duration-[1200ms] ease-smooth ${
-                i === slide ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
-              }`}
-              sizes="(max-width: 768px) 100vw, 440px"
-              priority={i === 0}
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 460px"
+              priority
             />
-          ))}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-burgundy/75 to-transparent"
-            aria-hidden
-          />
-          <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 md:bottom-5 md:left-5 md:right-5">
-            <p className="font-body text-[10px] uppercase tracking-[0.14em] text-cream/90" aria-live="polite">
-              Recent work: <span className="text-cream">{MODAL_SLIDES[slide].label}</span>
-            </p>
-            <div className="flex gap-1.5" aria-hidden>
-              {MODAL_SLIDES.map((s, i) => (
-                <span
-                  key={s.src}
-                  className={`h-1.5 rounded-full bg-cream transition-all duration-500 ${
-                    i === slide ? "w-5 opacity-100" : "w-1.5 opacity-50"
-                  }`}
-                />
-              ))}
-            </div>
           </div>
+          <p className="mt-4 hidden font-body text-[10px] uppercase tracking-[0.14em] text-burgundy/60 sm:block md:mt-5">
+            {MODAL_IMAGE.caption}
+          </p>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-8 pt-6 text-left sm:px-8 sm:pb-10 sm:pt-7 md:px-10 md:py-10 lg:px-12 lg:py-12">
