@@ -191,8 +191,8 @@ export function LaunchSignupModal() {
           </svg>
         </button>
 
-        <div className="flex w-full shrink-0 flex-col gap-px bg-cream md:w-[46%] md:self-center">
-          <div className="relative aspect-[1012/744] w-full overflow-hidden">
+        <div className="flex w-full shrink-0 flex-col gap-px bg-cream md:w-[46%] md:self-stretch">
+          <div className="relative aspect-[1012/744] w-full overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
             <Image
               src={MODAL_IMAGE.src}
               alt={MODAL_IMAGE.alt}
@@ -202,7 +202,7 @@ export function LaunchSignupModal() {
               priority
             />
           </div>
-          <div className="relative hidden aspect-[4/3] w-full overflow-hidden md:block">
+          <div className="relative hidden w-full overflow-hidden md:block md:min-h-0 md:flex-1">
             <Image
               src={MODAL_IMAGE_SECONDARY.src}
               alt={MODAL_IMAGE_SECONDARY.alt}
