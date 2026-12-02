@@ -11,7 +11,28 @@ import { turnstileRequiredOnClient } from "@/lib/turnstile-public";
 
 /** New key per campaign so visitors who closed the last popup still see this one. */
 const STORAGE_KEY = "cc-launch-signup-dismissed-jan-2027";
-const MODAL_IMAGE = "/images/portfolio-petite.png";
+/** Recent work shown in the popup, crossfading. `position` keeps the best part of each image in frame. */
+const MODAL_SLIDES = [
+  {
+    src: "/images/portfolio-house-of-tula-gallery-desktop.jpg",
+    label: "House of Tula",
+    alt: "House of Tula website designed by Collectiv. Studio, shown on a laptop",
+    position: "object-[38%_center]",
+  },
+  {
+    src: "/images/portfolio-nattacos-website-desktop.jpg",
+    label: "Nattacos",
+    alt: "Nattacos brand and website designed by Collectiv. Studio",
+    position: "object-[30%_center]",
+  },
+  {
+    src: "/images/portfolio-nattacos-social.jpg",
+    label: "Nattacos socials",
+    alt: "Nattacos social media graphics designed by Collectiv. Studio",
+    position: "object-[45%_center]",
+  },
+] as const;
+const SLIDE_MS = 4200;
 /** Popup stops showing automatically after this date (end of the January 2027 booking campaign). */
 const CAMPAIGN_ENDS_AT = new Date("2027-01-31T23:59:59Z");
 
@@ -27,6 +48,7 @@ export function LaunchSignupModal() {
   const [error, setError] = useState("");
   const [thanks, setThanks] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [slide, setSlide] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
   const formStartedAt = useFormStartedAt();
   const turnstileRequired = turnstileRequiredOnClient();
@@ -70,6 +92,12 @@ export function LaunchSignupModal() {
       /* ignore */
     }
   }, []);
+
+  useEffect(() => {
+    if (!open || reduceMotion) return;
+    const t = window.setInterval(() => setSlide((i) => (i + 1) % MODAL_SLIDES.length), SLIDE_MS);
+    return () => window.clearInterval(t);
+  }, [open, reduceMotion]);
 
   useEffect(() => {
     if (!open) return;
@@ -182,15 +210,40 @@ export function LaunchSignupModal() {
           </svg>
         </button>
 
-        <div className="relative aspect-[16/10] w-full max-h-[min(50vw,260px)] shrink-0 overflow-hidden bg-burgundy sm:aspect-[2/1] sm:max-h-[300px] md:aspect-auto md:h-auto md:max-h-none md:min-h-[min(58vh,520px)] md:w-[46%]">
-          <Image
-            src={MODAL_IMAGE}
-            alt="Branding, website and social media work by Collectiv. Studio"
-            fill
-            className="object-cover object-[center_42%] md:object-center"
-            sizes="(max-width: 768px) 100vw, 420px"
-            priority
+        <div className="relative aspect-[16/10] w-full max-h-[min(50vw,260px)] shrink-0 overflow-hidden bg-burgundy sm:aspect-[2/1] sm:max-h-[300px] md:aspect-auto md:h-auto md:max-h-none md:min-h-[min(62vh,560px)] md:w-[46%]">
+          {MODAL_SLIDES.map((s, i) => (
+            <Image
+              key={s.src}
+              src={s.src}
+              alt={i === slide ? s.alt : ""}
+              aria-hidden={i !== slide}
+              fill
+              className={`object-cover ${s.position} transition-[opacity,transform] duration-[1200ms] ease-smooth ${
+                i === slide ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+              }`}
+              sizes="(max-width: 768px) 100vw, 440px"
+              priority={i === 0}
+            />
+          ))}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-burgundy/75 to-transparent"
+            aria-hidden
           />
+          <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 md:bottom-5 md:left-5 md:right-5">
+            <p className="font-body text-[10px] uppercase tracking-[0.14em] text-cream/90" aria-live="polite">
+              Recent work: <span className="text-cream">{MODAL_SLIDES[slide].label}</span>
+            </p>
+            <div className="flex gap-1.5" aria-hidden>
+              {MODAL_SLIDES.map((s, i) => (
+                <span
+                  key={s.src}
+                  className={`h-1.5 rounded-full bg-cream transition-all duration-500 ${
+                    i === slide ? "w-5 opacity-100" : "w-1.5 opacity-50"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-8 pt-6 text-left sm:px-8 sm:pb-10 sm:pt-7 md:px-10 md:py-10 lg:px-12 lg:py-12">
@@ -200,29 +253,38 @@ export function LaunchSignupModal() {
             </p>
           ) : (
             <>
-              <p className="pr-10 font-body text-[10px] font-medium uppercase tracking-[0.14em] text-burgundy/55 md:pr-6">
+              <p className="inline-flex w-fit items-center gap-2 rounded-[var(--cc-pill-radius)] bg-burgundy px-3.5 py-1.5 font-body text-[10px] font-medium uppercase tracking-[0.14em] text-cream">
+                <span className="relative flex h-1.5 w-1.5" aria-hidden>
+                  {!reduceMotion ? (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cream/70" />
+                  ) : null}
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-cream" />
+                </span>
                 New year, new brand
               </p>
               <h2
                 id={titleId}
-                className="cc-no-heading-hover mt-3 pr-10 font-display text-[clamp(1.45rem,3.8vw,2.05rem)] font-normal tracking-[-0.035em] text-burgundy md:pr-6"
+                className="cc-no-heading-hover mt-5 pr-10 font-display text-[clamp(2rem,5vw,3rem)] font-normal tracking-[-0.035em] text-burgundy md:pr-6"
               >
-                <span className="block leading-snug md:hidden">Book your January slot</span>
+                <span className="block leading-[1.05] md:hidden">
+                  Book your <em>January</em> slot
+                </span>
                 <span className="hidden md:block">
-                  <span className="block leading-[1.28]">Book your</span>
-                  <span className="mt-2 block leading-[1.15]">January slot</span>
+                  <span className="block leading-[1.02]">Book your</span>
+                  <span className="block leading-[1.02]">
+                    <em>January</em> slot
+                  </span>
                 </span>
               </h2>
-              <p className="mt-5 max-w-md font-body text-[15px] font-normal leading-relaxed tracking-[0.01em] text-burgundy/72 sm:text-[16px] md:mt-6">
+              <p className="mt-4 max-w-md font-body text-[13px] font-normal leading-relaxed tracking-[0.01em] text-burgundy/75 sm:text-[14px] md:mt-5">
                 Start 2027 with a brand, website and socials that finally feel like you. We only take
-                on a handful of projects each month, so pop your details in to save your space before
-                January fills up.
+                on a handful of projects a month, so save your space before January fills up.
               </p>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Services included">
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Services included">
                 {["Branding", "Websites", "Social media"].map((label) => (
                   <li
                     key={label}
-                    className="rounded-[var(--cc-pill-radius)] border border-burgundy/20 px-3 py-1 font-body text-[11px] tracking-[0.02em] text-burgundy/75"
+                    className="rounded-[var(--cc-pill-radius)] border border-burgundy/25 bg-white/70 px-3 py-1 font-body text-[10px] uppercase tracking-[0.12em] text-burgundy"
                   >
                     {label}
                   </li>
@@ -230,7 +292,7 @@ export function LaunchSignupModal() {
               </ul>
 
               <form
-                className="mt-6 flex w-full max-w-md flex-col gap-4 sm:mt-7"
+                className="mt-6 flex w-full max-w-md flex-col gap-3 sm:mt-7"
                 onSubmit={onSubmit}
                 noValidate
               >
@@ -305,10 +367,20 @@ export function LaunchSignupModal() {
                     variant: "burgundy",
                     size: "md",
                     isSubmit: true,
-                    className: "min-h-[2.75rem] w-full shrink-0 sm:min-h-[3rem] sm:w-fit sm:min-w-[9.5rem] sm:px-8",
+                    className: "group mt-1 min-h-[3rem] w-full shrink-0 gap-2 sm:min-h-[3.25rem]",
                   })}
                 >
-                  {busy ? "…" : "Save my slot"}
+                  {busy ? "…" : (
+                    <>
+                      Save my January slot
+                      <span
+                        aria-hidden
+                        className="transition-transform duration-200 ease-smooth group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
+                    </>
+                  )}
                 </button>
               </form>
               {error ? (
@@ -317,7 +389,7 @@ export function LaunchSignupModal() {
                 </p>
               ) : null}
               <p className="mt-4 font-display text-[11px] tracking-[0.03em] text-burgundy/50 sm:mt-5">
-                We respect your privacy.
+                Limited spaces. No spam, just your slot. We respect your privacy.
               </p>
             </>
           )}
