@@ -17,6 +17,10 @@ const MODAL_IMAGE = {
   alt: "Studio 333 reformer pilates website designed by Collectiv. Studio, shown on a laptop",
   caption: "Recent work: Studio 333",
 };
+const MODAL_IMAGE_SECONDARY = {
+  src: "/images/portfolio-studio-333-gallery-mobile.png",
+  alt: "Studio 333 website on mobile, designed by Collectiv. Studio",
+};
 /** Popup stops showing automatically after this date (end of the January 2027 booking campaign). */
 const CAMPAIGN_ENDS_AT = new Date("2027-01-31T23:59:59Z");
 
@@ -187,38 +191,28 @@ export function LaunchSignupModal() {
           </svg>
         </button>
 
-        <div className="flex w-full shrink-0 flex-col bg-burgundy md:w-[50%]">
+        <div className="flex w-full shrink-0 flex-col gap-px bg-cream md:w-[46%] md:self-center">
           <div className="relative aspect-[1012/744] w-full overflow-hidden">
             <Image
               src={MODAL_IMAGE.src}
               alt={MODAL_IMAGE.alt}
               fill
               className="object-cover"
-              sizes="(max-width: 768px) 100vw, 490px"
+              sizes="(max-width: 768px) 100vw, 460px"
               priority
             />
           </div>
-          <div className="hidden flex-1 flex-col justify-between gap-8 px-8 py-8 text-cream md:flex lg:px-10">
-            <p className="font-body text-[10px] uppercase tracking-[0.14em] text-cream/65">
+          <div className="relative hidden aspect-[4/3] w-full overflow-hidden md:block">
+            <Image
+              src={MODAL_IMAGE_SECONDARY.src}
+              alt={MODAL_IMAGE_SECONDARY.alt}
+              fill
+              className="object-cover"
+              sizes="460px"
+            />
+            <p className="absolute bottom-3 left-4 rounded-[var(--cc-pill-radius)] bg-burgundy/85 px-3 py-1 font-body text-[10px] uppercase tracking-[0.14em] text-cream">
               {MODAL_IMAGE.caption}
             </p>
-            <dl className="grid grid-cols-3 gap-4 border-t border-cream/15 pt-6">
-              {[
-                { value: "6+", label: "years experience" },
-                { value: "50+", label: "happy clients" },
-                { value: "9,000+", label: "designs created" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-none tracking-[-0.03em] text-cream">
-                    {stat.value}
-                  </dd>
-                  <dd className="mt-2 font-body text-[10px] uppercase leading-snug tracking-[0.1em] text-cream/60">
-                    {stat.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
 
