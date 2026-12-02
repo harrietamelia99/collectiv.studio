@@ -100,6 +100,8 @@ export function LaunchSignupModal() {
 
   useEffect(() => {
     if (!open || thanks) return;
+    // Desktop only: on phones, focusing an input opens the keyboard and scrolls the heading away.
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
     const el = panelRef.current?.querySelector<HTMLElement>(
       "#launch-signup-name, input[type=\"email\"], button[type=\"submit\"]",
     );
@@ -192,12 +194,12 @@ export function LaunchSignupModal() {
         </button>
 
         <div className="flex w-full shrink-0 flex-col gap-px bg-cream md:w-[46%] md:self-stretch">
-          <div className="relative aspect-[1012/744] w-full overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
+          <div className="relative aspect-[16/9] w-full overflow-hidden md:aspect-auto md:min-h-0 md:flex-1">
             <Image
               src={MODAL_IMAGE.src}
               alt={MODAL_IMAGE.alt}
               fill
-              className="object-cover"
+              className="object-cover object-[center_40%] md:object-center"
               sizes="(max-width: 768px) 100vw, 460px"
               priority
             />
