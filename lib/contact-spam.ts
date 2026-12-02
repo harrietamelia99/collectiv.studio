@@ -71,6 +71,13 @@ function looksLikeGibberishName(name: string): boolean {
 
   const words = t.split(/\s+/).filter(Boolean);
   for (const word of words) {
+    // Bot pattern: random mixed-case strings like "KqjhqMZTcNHnpRhxLapCT".
+    // Real names rarely flip lower→upper more than once (McDonald, DeVito).
+    const caseFlips = (word.match(/[a-z][A-Z]/g) ?? []).length;
+    if (word.length >= 8 && caseFlips >= 2) return true;
+    if (word.length >= 10 && /^[A-Za-z]+$/.test(word) && (word.slice(1).match(/[A-Z]/g) ?? []).length >= 3) {
+      return true;
+    }
     if (word.length < 9) continue;
     const letters = word.replace(/[^a-z]/gi, "");
     if (letters.length < 9) continue;
@@ -96,6 +103,13 @@ export function isSuspiciousEmail(email: string): boolean {
   if (local.length > 48) return true;
   if (/\d{7,}/.test(local)) return true;
   if (/^[a-f0-9]{16,}$/.test(local)) return true;
+  if (local.includes("..") || local.startsWith(".") || local.endsWith(".")) return true;
+  // Bot pattern: Gmail addresses padded with dots, e.g. "qi.f.u.m.oyer.56@gmail.com".
+  // Gmail ignores dots, so bots use them to reuse one inbox. Real people use one or two at most.
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    const dots = (local.match(/\./g) ?? []).length;
+    if (dots >= 3) return true;
+  }
   return false;
 }
 
