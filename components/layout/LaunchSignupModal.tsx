@@ -187,20 +187,39 @@ export function LaunchSignupModal() {
           </svg>
         </button>
 
-        <div className="flex w-full shrink-0 flex-col justify-center bg-[#e9e3dd] p-3 pt-3 sm:p-6 md:w-[50%] md:p-9 lg:p-10">
-          <div className="relative aspect-[1012/744] w-full overflow-hidden shadow-[0_18px_50px_rgba(37,13,24,0.16)]">
+        <div className="flex w-full shrink-0 flex-col bg-burgundy md:w-[50%]">
+          <div className="relative aspect-[1012/744] w-full overflow-hidden">
             <Image
               src={MODAL_IMAGE.src}
               alt={MODAL_IMAGE.alt}
               fill
               className="object-cover"
-              sizes="(max-width: 768px) 100vw, 460px"
+              sizes="(max-width: 768px) 100vw, 490px"
               priority
             />
           </div>
-          <p className="mt-4 hidden font-body text-[10px] uppercase tracking-[0.14em] text-burgundy/60 sm:block md:mt-5">
-            {MODAL_IMAGE.caption}
-          </p>
+          <div className="hidden flex-1 flex-col justify-between gap-8 px-8 py-8 text-cream md:flex lg:px-10">
+            <p className="font-body text-[10px] uppercase tracking-[0.14em] text-cream/65">
+              {MODAL_IMAGE.caption}
+            </p>
+            <dl className="grid grid-cols-3 gap-4 border-t border-cream/15 pt-6">
+              {[
+                { value: "6+", label: "years experience" },
+                { value: "50+", label: "happy clients" },
+                { value: "9,000+", label: "designs created" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd className="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-none tracking-[-0.03em] text-cream">
+                    {stat.value}
+                  </dd>
+                  <dd className="mt-2 font-body text-[10px] uppercase leading-snug tracking-[0.1em] text-cream/60">
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-8 pt-6 text-left sm:px-8 sm:pb-10 sm:pt-7 md:px-10 md:py-10 lg:px-12 lg:py-12">
