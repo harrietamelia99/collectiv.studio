@@ -3,9 +3,9 @@ import { PreLaunchSuitePageContent } from "@/components/services/PreLaunchSuiteP
 import { marketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata: Metadata = marketingMetadata({
-  title: "The Pre-Launch Suite - Collectiv. Studio | Brand, Web & Social",
+  title: "The Pre-Launch Suite | Brand, Website & Social Launch Package UK",
   description:
-    "Everything you need to launch your business - branding, website and social media setup in one complete package. Based in Bristol.",
+    "Everything you need to launch your business in one package: branding, website and social media setup for female-led businesses across the UK.",
   path: "/the-pre-launch-suite",
 });
 

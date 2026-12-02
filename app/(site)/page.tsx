@@ -133,7 +133,7 @@ export default function HomePage() {
     <>
       <LocalBusinessJsonLd />
       <h1 className="sr-only">
-        Collectiv. Studio — boutique brand, website and social media creative agency in Bristol, UK
+        Collectiv. Studio, a brand, website and social media agency for female-led businesses across the UK
       </h1>
       <MotionSection className="cc-hero-home relative -mt-[92px] flex min-h-svh flex-col overflow-hidden bg-burgundy text-center lg:-mt-[100px] lg:min-h-[88dvh]">
         <div

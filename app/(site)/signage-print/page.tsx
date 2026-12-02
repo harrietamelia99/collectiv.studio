@@ -7,9 +7,9 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { marketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata: Metadata = marketingMetadata({
-  title: "Signage & Print - Collectiv. Studio | Bristol Design Agency",
+  title: "Signage & Print Design | Collectiv. Studio, Bristol",
   description:
-    "Professionally designed signage and print materials for businesses. From shopfront signage to business cards and flyers. Based in Bristol.",
+    "Professionally designed signage and print for businesses across the UK, from shopfront signs to business cards and flyers. Designed in our Bristol studio.",
   path: "/signage-print",
 });
 

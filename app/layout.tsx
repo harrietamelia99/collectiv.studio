@@ -32,9 +32,13 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(MARKETING_SITE_URL),
-  title: "Collectiv. Studio - Brand, Web & Social Media Agency | Bristol",
-  description:
-    "Collectiv. Studio is a boutique creative agency offering brand strategy, website design and social media management. Based in Bristol, working with businesses across the UK.",
+  title: DEFAULT_SITE_TITLE,
+  description: DEFAULT_SITE_DESCRIPTION,
+  applicationName: "Collectiv. Studio",
+  authors: [{ name: "Collectiv. Studio", url: MARKETING_SITE_URL }],
+  creator: "Collectiv. Studio",
+  publisher: "Collectiv. Studio",
+  formatDetection: { telephone: false },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -56,7 +60,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Collectiv. Studio — brand, web and social creative agency, Bristol",
+        alt: "Collectiv. Studio, brand, web and social agency for female-led businesses",
       },
     ],
   },
@@ -84,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${spaceMono.variable}`}>
+    <html lang="en-GB" className={`${instrumentSerif.variable} ${spaceMono.variable}`}>
       <body className="min-h-dvh bg-cream text-burgundy antialiased">
         {process.env.NODE_ENV === "development" ? (
           <style dangerouslySetInnerHTML={{ __html: DEV_STYLE_FALLBACK }} />

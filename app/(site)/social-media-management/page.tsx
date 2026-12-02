@@ -3,9 +3,9 @@ import { SocialMediaPageContent } from "@/components/services/SocialMediaPageCon
 import { marketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata: Metadata = marketingMetadata({
-  title: "Social Media Management - Collectiv. Studio | UK Agency",
+  title: "Social Media Management UK | Collectiv. Studio",
   description:
-    "Done-for-you social media management for businesses who want to show up consistently online. Content creation, scheduling and strategy. Based in Bristol.",
+    "Done-for-you social media management for female-led businesses across the UK. Content creation, scheduling and strategy so you show up consistently online.",
   path: "/social-media-management",
 });
 

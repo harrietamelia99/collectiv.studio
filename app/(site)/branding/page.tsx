@@ -3,9 +3,9 @@ import { BrandingPageContent } from "@/components/services/BrandingPageContent";
 import { marketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata: Metadata = marketingMetadata({
-  title: "Branding - Collectiv. Studio | Brand Identity Design Bristol",
+  title: "Brand Identity Design UK | Collectiv. Studio",
   description:
-    "Strategic brand identity design for ambitious businesses. Logos, colour systems, typography and brand guidelines. Based in Bristol, working across the UK.",
+    "Strategic brand identity design for female-led businesses across the UK. Logos, colour palettes, typography and brand guidelines, designed in our Bristol studio.",
   path: "/branding",
 });
 

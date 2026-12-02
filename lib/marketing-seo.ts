@@ -9,11 +9,11 @@ export const OG_IMAGE_PATH = "/og-collectiv-studio.png";
 
 /** Default `<title>` / `og:title` / LinkedIn headline (homepage + root metadata fallback). */
 export const DEFAULT_SITE_TITLE =
-  "Collectiv. Studio - Brand, Web & Social Media Agency | Bristol";
+  "Collectiv. Studio | Brand, Web & Social Agency for Female-Led Businesses";
 
 /** Default meta description / `og:description` for social previews. */
 export const DEFAULT_SITE_DESCRIPTION =
-  "Collectiv. Studio is a boutique creative agency offering brand strategy, website design and social media management. Based in Bristol, working with businesses across the UK.";
+  "A UK brand agency for female-led businesses. Brand identity, custom websites and social media management, designed in our Bristol studio for clients across the UK.";
 
 export function absoluteMarketingUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
@@ -53,7 +53,7 @@ export function marketingMetadata(options: {
           url: ogPath,
           width: 1200,
           height: 630,
-          alt: "Collectiv. Studio — boutique brand, web and social creative agency",
+          alt: "Collectiv. Studio, brand, web and social agency for female-led businesses",
         },
       ],
     },

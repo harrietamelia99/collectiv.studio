@@ -3,9 +3,9 @@ import { WebsiteDesignPageContent } from "@/components/services/WebsiteDesignPag
 import { marketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata: Metadata = marketingMetadata({
-  title: "Website Design - Collectiv. Studio | Custom Web Design UK",
+  title: "Custom Website Design UK | Collectiv. Studio",
   description:
-    "Bespoke website design and development for growing businesses. We build fast, beautiful custom websites using Next.js. Based in Bristol, working across the UK.",
+    "Bespoke website design and development for female-led businesses across the UK. Fast, beautiful custom websites built to grow with you. Designed in Bristol.",
   path: "/packages/websitedesign",
 });
 

@@ -9,8 +9,11 @@ import { ctaButtonClasses } from "@/components/ui/Button";
 import { useFormStartedAt } from "@/hooks/useFormStartedAt";
 import { turnstileRequiredOnClient } from "@/lib/turnstile-public";
 
-const STORAGE_KEY = "cc-launch-signup-dismissed";
+/** New key per campaign so visitors who closed the last popup still see this one. */
+const STORAGE_KEY = "cc-launch-signup-dismissed-jan-2027";
 const MODAL_IMAGE = "/images/portfolio-petite.png";
+/** Popup stops showing automatically after this date (end of the January 2027 booking campaign). */
+const CAMPAIGN_ENDS_AT = new Date("2027-01-31T23:59:59Z");
 
 export function LaunchSignupModal() {
   const pathname = usePathname();
@@ -36,6 +39,8 @@ export function LaunchSignupModal() {
     const forceShow =
       searchParams.get("launchModal") === "1" ||
       searchParams.get("showLaunch") === "1";
+
+    if (!forceShow && Date.now() > CAMPAIGN_ENDS_AT.getTime()) return;
 
     if (!forceShow) {
       try {
@@ -180,7 +185,7 @@ export function LaunchSignupModal() {
         <div className="relative aspect-[16/10] w-full max-h-[min(50vw,260px)] shrink-0 overflow-hidden bg-burgundy sm:aspect-[2/1] sm:max-h-[300px] md:aspect-auto md:h-auto md:max-h-none md:min-h-[min(58vh,520px)] md:w-[46%]">
           <Image
             src={MODAL_IMAGE}
-            alt="Collectiv. Studio brand and web design work — featured project imagery beside the studio mailing list signup"
+            alt="Branding, website and social media work by Collectiv. Studio"
             fill
             className="object-cover object-[center_42%] md:object-center"
             sizes="(max-width: 768px) 100vw, 420px"
@@ -191,24 +196,38 @@ export function LaunchSignupModal() {
         <div className="flex min-h-0 flex-1 flex-col justify-center px-6 pb-8 pt-6 text-left sm:px-8 sm:pb-10 sm:pt-7 md:px-10 md:py-10 lg:px-12 lg:py-12">
           {thanks ? (
             <p className="font-display text-center text-[clamp(1.35rem,3.5vw,1.85rem)] font-normal leading-snug tracking-[-0.03em] text-burgundy">
-              You&apos;re on the list. We&apos;ll be in touch.
+              You&apos;re on the list. We&apos;ll be in touch to lock in your January slot.
             </p>
           ) : (
             <>
+              <p className="pr-10 font-body text-[10px] font-medium uppercase tracking-[0.14em] text-burgundy/55 md:pr-6">
+                New year, new brand
+              </p>
               <h2
                 id={titleId}
-                className="cc-no-heading-hover pr-10 font-display text-[clamp(1.45rem,3.8vw,2.05rem)] font-normal tracking-[-0.035em] text-burgundy md:pr-6"
+                className="cc-no-heading-hover mt-3 pr-10 font-display text-[clamp(1.45rem,3.8vw,2.05rem)] font-normal tracking-[-0.035em] text-burgundy md:pr-6"
               >
-                <span className="block leading-snug md:hidden">Taking bookings for November 2026</span>
+                <span className="block leading-snug md:hidden">Book your January slot</span>
                 <span className="hidden md:block">
-                  <span className="block leading-[1.28]">Taking bookings for</span>
-                  <span className="mt-2 block leading-[1.15]">November 2026</span>
+                  <span className="block leading-[1.28]">Book your</span>
+                  <span className="mt-2 block leading-[1.15]">January slot</span>
                 </span>
               </h2>
               <p className="mt-5 max-w-md font-body text-[15px] font-normal leading-relaxed tracking-[0.01em] text-burgundy/72 sm:text-[16px] md:mt-6">
-                Add your name and email to reserve your place before spaces fill, and take the first
-                step towards creating the brand of your dreams.
+                Start 2027 with a brand, website and socials that finally feel like you. We only take
+                on a handful of projects each month, so pop your details in to save your space before
+                January fills up.
               </p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Services included">
+                {["Branding", "Websites", "Social media"].map((label) => (
+                  <li
+                    key={label}
+                    className="rounded-[var(--cc-pill-radius)] border border-burgundy/20 px-3 py-1 font-body text-[11px] tracking-[0.02em] text-burgundy/75"
+                  >
+                    {label}
+                  </li>
+                ))}
+              </ul>
 
               <form
                 className="mt-6 flex w-full max-w-md flex-col gap-4 sm:mt-7"
@@ -289,7 +308,7 @@ export function LaunchSignupModal() {
                     className: "min-h-[2.75rem] w-full shrink-0 sm:min-h-[3rem] sm:w-fit sm:min-w-[9.5rem] sm:px-8",
                   })}
                 >
-                  {busy ? "…" : "Sign up"}
+                  {busy ? "…" : "Save my slot"}
                 </button>
               </form>
               {error ? (

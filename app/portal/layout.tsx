@@ -17,6 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Client portal | Collectiv. Studio",
   description: "Track your project, review social content, and share website kit assets.",
+  robots: { index: false, follow: false },
 };
 
 /** App-like mobile / tablet: safe areas, status bar tint, notched devices */

@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { IMAGE_BLUR_DATA_URL } from "@/lib/blur-placeholder";
 import { FaqSection } from "@/components/about/FaqSection";
+import { FaqJsonLd } from "@/components/marketing/FaqJsonLd";
+import { siteFaqsStatic } from "@/lib/site-faqs-static";
 import { prisma } from "@/lib/prisma";
 import { WhatToExpectSection } from "@/components/services/WhatToExpectSection";
 import { ButtonLink } from "@/components/ui/Button";
@@ -17,9 +19,9 @@ import { TeamCard, TeamCardGroup } from "@/components/ui/TeamCard";
 import { marketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata: Metadata = marketingMetadata({
-  title: "About Us - Collectiv. Studio | Bristol Creative Agency",
+  title: "About Us | Collectiv. Studio, Brand Agency for Female-Led Businesses",
   description:
-    "Meet the team behind Collectiv. Studio. We are a boutique brand and web design agency based in Bristol, helping businesses build distinctive brands and websites.",
+    "Meet the team behind Collectiv. Studio, a Bristol-based brand, web and social agency helping female-led businesses across the UK build brands that stand out.",
   path: "/about",
 });
 
@@ -133,6 +135,12 @@ export default async function AboutPage() {
           <h2 className="cc-no-heading-hover mb-10 text-burgundy">
             Questions, <em>answered</em>
           </h2>
+          <FaqJsonLd
+            faqs={[
+              ...siteFaqsStatic.map((f) => ({ question: f.q, answer: f.a })),
+              ...dynamicFaqs.map((f) => ({ question: f.question, answer: f.answer })),
+            ]}
+          />
           <FaqSection dynamicFaqs={dynamicFaqs} />
         </div>
       </MotionSection>
