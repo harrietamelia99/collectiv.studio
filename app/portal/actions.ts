@@ -234,6 +234,16 @@ export async function registerUser(
   _prev: { error?: string } | null,
   formData: FormData,
 ): Promise<{ error?: string } | null> {
+  /**
+   * Public self-registration is disabled (portal is invite-only; bots were creating accounts and
+   * triggering welcome emails). Clients register via `completeClientInviteRegistration` instead.
+   * Set PORTAL_PUBLIC_REGISTRATION=1 to turn the open sign-up back on.
+   */
+  if (process.env.PORTAL_PUBLIC_REGISTRATION !== "1") {
+    return {
+      error: "The portal is invite-only. Please use the invite link we emailed you, or get in touch.",
+    };
+  }
   const email = String(formData.get("email") ?? "")
     .trim()
     .toLowerCase();

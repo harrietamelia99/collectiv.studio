@@ -75,14 +75,6 @@ export function HomePortalSection() {
               <ButtonLink href="/portal/login" variant="burgundy" size="md" className="w-full justify-center sm:w-auto sm:shrink-0">
                 Sign in to portal
               </ButtonLink>
-              <ButtonLink
-                href="/portal/register"
-                variant="outline"
-                size="md"
-                className="w-full justify-center sm:w-auto sm:shrink-0"
-              >
-                Create portal account
-              </ButtonLink>
             </div>
           </div>
 

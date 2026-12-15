@@ -102,9 +102,9 @@ export function LoginForm() {
         {pending ? "Signing in…" : "Sign in"}
       </button>
       <p className="font-body text-[11px] text-burgundy/55">
-        No account?{" "}
-        <Link href="/portal/register" className="text-burgundy underline underline-offset-4">
-          Create one
+        New client? You&apos;ll receive an invite link from the studio.{" "}
+        <Link href="/contactus" className="text-burgundy underline underline-offset-4">
+          Need help?
         </Link>
       </p>
     </form>
