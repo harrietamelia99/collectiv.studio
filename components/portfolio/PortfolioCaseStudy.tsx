@@ -98,7 +98,7 @@ export function PortfolioCaseStudy({ project, prev, next }: Props) {
           <div className="mx-auto max-w-6xl">
             <h2 className={`${sectionLabelClass} mb-6 md:mb-8`}>[ showreel ]</h2>
             <figure className="m-0">
-              <div className="relative aspect-video w-full overflow-hidden bg-burgundy/[0.06]">
+              <div className={project.video.orientation === "portrait" ? "relative mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden bg-burgundy/[0.06]" : "relative aspect-video w-full overflow-hidden bg-burgundy/[0.06]"}>
                 <video
                   src={project.video.src}
                   poster={project.video.poster}
@@ -110,7 +110,7 @@ export function PortfolioCaseStudy({ project, prev, next }: Props) {
                 />
               </div>
               {project.video.caption ? (
-                <figcaption className="cc-caption mt-4 uppercase tracking-[0.12em] text-burgundy/70">
+                <figcaption className={`cc-caption mt-4 uppercase tracking-[0.12em] text-burgundy/70${project.video.orientation === "portrait" ? " text-center" : ""}`}>
                   {project.video.caption}
                 </figcaption>
               ) : null}

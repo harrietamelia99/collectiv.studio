@@ -28,12 +28,66 @@ export type PortfolioProject = {
   comingSoonNote?: string;
   quote?: { text: string; attribution: string };
   /** Optional showreel shown above the gallery (landscape MP4 in /public/videos). */
-  video?: { src: string; poster: string; caption?: string };
+  video?: { src: string; poster: string; caption?: string; /** Portrait (9:16) reels show narrower and centred. */ orientation?: "landscape" | "portrait" };
   /** When true, the gallery shows every image instead of the first two. */
   showFullGallery?: boolean;
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    slug: "reset-and-reconnect",
+    title: "Reset & Reconnect",
+    type: "Branding & Website",
+    image: "/images/portfolio-reset-and-reconnect-website-desktop.jpg",
+    tagline:
+      "A calm, embossed identity, an Early Access waitlist website and a launch kit for a boutique wellness club opening in a converted Cheshire barn.",
+    year: "2026",
+    overview:
+      "Reset & Reconnect Wellness Club is a new studio opening in a converted barn in Tarvin, near Chester, offering Pilates, barre and yoga in small classes of no more than six. Founder Issy came to Collectiv. while the barn was still being renovated, wanting a brand that felt calm, premium and welcoming. We created the identity, then designed and built an Early Access website, branded emails and an Instagram launch kit so she could start building her community months before opening.",
+    challenge:
+      "With the studio still under renovation, there were no photos to lean on and nothing to show yet. The brand had to create a feeling of calm and quality on its own, feel inviting to complete beginners rather than intimidating, and work everywhere from a tiny Instagram icon to signage and packaging. Issy also needed a way to start collecting interest straight away, ready for launch in early 2027.",
+    approach:
+      "We explored five brand concepts before refining the chosen direction: an elegant Edensor wordmark with a mirrored RR monogram, a circular seal and an embossed watermark, set in a warm palette of soft beige, sand, cinnamon and cocoa, with Mulish for body text. We then designed and built a mobile-first Early Access page on her own domain. Every sign-up goes straight into her email list, Issy gets a notification, and each new member receives a branded welcome email automatically. We finished with Instagram profile icons, highlight covers, a launch post and graphic post templates, plus email templates for her pre-launch updates.",
+    outcome:
+      "Reset & Reconnect opened its waitlist with a complete, considered brand months before the doors open. People can join in seconds from Instagram, every sign-up gets an on-brand welcome straight away, and Issy has a ready-made toolkit for building excitement in the run-up to launch. The full website will follow once the studio photography is complete.",
+    services: [
+      "Logo & brand identity",
+      "Brand guidelines",
+      "Early Access website",
+      "Email capture & welcome email",
+      "Instagram kit",
+      "Email templates",
+    ],
+    video: {
+      src: "/videos/reset-and-reconnect-showreel.mp4",
+      poster: "/images/portfolio-reset-and-reconnect-showreel-poster.jpg",
+      caption: "Brand design showreel",
+      orientation: "portrait",
+    },
+    showFullGallery: true,
+    galleryCaptions: [
+      "Early Access site - desktop",
+      "Early Access site - mobile",
+      "Logo suite",
+      "Colour & typography",
+      "Brand mockups",
+      "Launch social post",
+      "Profile icons & highlight covers",
+      "Branded welcome email",
+    ],
+    galleryImages: [
+      "/images/portfolio-reset-and-reconnect-website-desktop.jpg",
+      "/images/portfolio-reset-and-reconnect-website-mobile.jpg",
+      "/images/portfolio-reset-and-reconnect-logo-suite.jpg",
+      "/images/portfolio-reset-and-reconnect-palette-type.jpg",
+      "/images/portfolio-reset-and-reconnect-mockups.jpg",
+      "/images/portfolio-reset-and-reconnect-social-launch.jpg",
+      "/images/portfolio-reset-and-reconnect-instagram-kit.jpg",
+      "/images/portfolio-reset-and-reconnect-welcome-email.jpg",
+    ],
+    liveSiteUrl: "https://resetandreconnect.co.uk/",
+    liveSiteButtonLabel: "View here",
+  },
   {
     slug: "nattacos",
     title: "Nattacos",
