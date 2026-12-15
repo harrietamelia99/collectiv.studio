@@ -28,6 +28,11 @@ export function AgencyUnlockWorkspaceNotifyButton({
 }: Props) {
   const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  /** Hooks must run on every render (before any early return) or React throws after unlocking. */
+  const action = useMemo(
+    () => async (_p: PortalFormFlash | null, fd: FormData) => unlockClientWorkspaceAndNotify(projectId, fd),
+    [projectId],
+  );
 
   if (!hubLocked) {
     if (workspaceUnlockedAt) {
@@ -47,11 +52,6 @@ export function AgencyUnlockWorkspaceNotifyButton({
     : depositRequired && !depositPaid
       ? "Mark the deposit as paid first."
       : undefined;
-
-  const action = useMemo(
-    () => async (_p: PortalFormFlash | null, fd: FormData) => unlockClientWorkspaceAndNotify(projectId, fd),
-    [projectId],
-  );
 
   if (!prerequisitesMet) {
     return (

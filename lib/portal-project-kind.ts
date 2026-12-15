@@ -59,7 +59,8 @@ export function visiblePortalSections(kind: string) {
     case "PRINT":
       return { social: false, website: false, branding: false, signage: false, deliverables: false };
     case "MULTI":
-      return { social: true, website: true, branding: true, signage: true, deliverables: false };
+      // The Pre-Launch Suite is branding + website + social. Signage is sold as its own project type.
+      return { social: true, website: true, branding: true, signage: false, deliverables: false };
     default:
       return { social: true, website: true, branding: true, signage: true, deliverables: false };
   }
