@@ -61,8 +61,7 @@ export const portfolioProjects: PortfolioProject[] = [
     video: {
       src: "/videos/reset-and-reconnect-showreel.mp4",
       poster: "/images/portfolio-reset-and-reconnect-showreel-poster.jpg",
-      caption: "Brand design showreel",
-      orientation: "portrait",
+      caption: "Brand & website showreel",
     },
     showFullGallery: true,
     galleryCaptions: [
