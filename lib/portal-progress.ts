@@ -52,7 +52,8 @@ export function socialMonthlyCalendarProgressPercent(
   now = new Date(),
 ): number {
   const { inMonth, signedOff } = socialMonthlyPostCounts(items, now);
-  if (inMonth === 0) return 100;
+  // Nothing scheduled this month means nothing signed off yet, not "done" (was 100%, which inflated new projects).
+  if (inMonth === 0) return 0;
   return Math.round((signedOff / inMonth) * 100);
 }
 

@@ -7,6 +7,21 @@ import { UTApi, UTFile, UploadThingError } from "uploadthing/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth-options";
 
+/**
+ * The UploadThing dashboard copies the key as `UPLOADTHING_TOKEN='eyJ…'`. If that whole line is pasted
+ * as the value, the SDK rejects it ("Invalid token"). Strip the repeated name and quotes so either form works.
+ */
+function normaliseUploadthingToken(raw: string | undefined): string | undefined {
+  if (!raw) return raw;
+  let t = raw.trim();
+  t = t.replace(/^UPLOADTHING_TOKEN\s*=\s*/i, "");
+  t = t.replace(/^['"]|['"]$/g, "").trim();
+  return t;
+}
+if (process.env.UPLOADTHING_TOKEN) {
+  process.env.UPLOADTHING_TOKEN = normaliseUploadthingToken(process.env.UPLOADTHING_TOKEN);
+}
+
 let utapiSingleton: UTApi | null = null;
 
 /** True when server-side uploads can run (UTApi). */
