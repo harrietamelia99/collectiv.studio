@@ -59,7 +59,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Email templates",
     ],
     video: {
-      src: "/videos/reset-and-reconnect-showreel.mp4",
+      src: "/videos/reset-and-reconnect-showreel-v2.mp4",
       poster: "/images/portfolio-reset-and-reconnect-showreel-poster.jpg",
       caption: "Brand & website showreel",
     },
